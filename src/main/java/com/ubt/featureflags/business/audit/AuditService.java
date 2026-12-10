@@ -10,7 +10,13 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 /**
- * Fasada e modulit Audit &amp; History: lexon historikun dhe drejton rollback-un.
+ * «Facade» – modeli Facade: pika e vetme e hyrjes ne modulin Audit &amp; History (DDD 3.1.3.3, 3.4.7).
+ * <p>
+ * AuditController dhe modulet e tjera njohin vetem dy operacionet getHistory dhe rollback.
+ * Fasada fsheh nensistemin e modulit: AuditRepository (ruajtja), AuditListener (regjistrimi),
+ * ConfigurationSnapshot dhe FlagService.restoreConfiguration (zbatimi i rollback-ut) dhe
+ * rregullat e refuzimit (RollbackRejectedException).
+ * <p>
  * Konfigurimin nuk e ndryshon vete; rollback-un e zbaton FlagService.restoreConfiguration,
  * dhe AuditEntry ROLLED_BACK e krijon AuditListener (DDD 3.4.6).
  */

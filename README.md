@@ -26,7 +26,7 @@ com/ubt/featureflags/
 |---|---|---|---|---|---|
 | Diar | Flag Lifecycle | `presentation.flags`, `business.flags`, `data.flags` | FlagController, EnvironmentController, FlagService, EnvironmentService, FeatureFlag, FlagState (DraftState, ActiveState, DisabledState, ArchivedState), FlagConfiguration, ConfigurationSnapshot, FlagChangeListener, FlagChangeEvent, entitetet dhe repository-t | State, Observer, Facade | `common.config` |
 | Rinor | Targeting & Evaluation | `presentation.evaluation`, `business.evaluation`, `data.evaluation` | Controller-at e vleresimit, rregullave dhe segmenteve, EvaluationService, RuleService, TargetingRule (PercentageRule, SegmentRule), Segment, EvaluationContext, RuleFactory, entitetet dhe repository-t | Strategy, Factory | Skeleti (pom.xml, application.properties) |
-| Amin | Audit & History | `presentation.audit`, `business.audit`, `data.audit` | AuditController, RollbackRequest, AuditEntryResponse, AuditService, AuditListener, AuditEntry, RollbackRejectedException, AuditRepository, SqlAuditRepository, AuditEntryEntity, AuditEntryRepository | Observer (AuditListener realizon FlagChangeListener) | `common.auth`, README |
+| Amin | Audit & History | `presentation.audit`, `business.audit`, `data.audit` | AuditController, RollbackRequest, AuditEntryResponse, AuditService, AuditListener, AuditEntry, RollbackRejectedException, AuditRepository, SqlAuditRepository, AuditEntryEntity, AuditEntryRepository | Observer (AuditListener realizon FlagChangeListener), Facade (AuditService) | `common.auth`, README |
 
 ## Si lidhen modulet
 

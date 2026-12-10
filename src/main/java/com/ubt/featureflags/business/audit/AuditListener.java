@@ -10,7 +10,8 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 
 /**
- * Vezhguesi (modeli Observer): implementon FlagChangeListener te Flag Lifecycle dhe e kthen çdo
+ * «Observer» – modeli Observer: vezhguesi konkret. Subjekti eshte FlagService (Flag Lifecycle),
+ * nderfaqja e vezhguesit eshte FlagChangeListener. AuditListener e implementon dhe e kthen çdo
  * njoftim ne nje AuditEntry. Regjistrohet te FlagService me addListener (common.config).
  * <p>
  * Thirret sinkronisht brenda transaksionit te FlagService dhe nuk i kap gabimet e ruajtjes:
