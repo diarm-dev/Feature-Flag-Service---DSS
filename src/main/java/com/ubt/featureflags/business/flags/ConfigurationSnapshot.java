@@ -20,8 +20,8 @@ public final class ConfigurationSnapshot {
         return enabled;
     }
 
-    public String getDefaultVariation() {
-        return defaultVariationKey;
+    public String getDefaultVariationKey() { 
+        return defaultVariationKey; 
     }
 
     public int getVersion() {
