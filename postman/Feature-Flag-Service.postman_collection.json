@@ -1,0 +1,481 @@
+{
+  "info": {
+    "name": "Feature Flag Service – Flag Lifecycle",
+    "description": "Testet e modulit Flag Lifecycle. Nisni aplikacionin dhe ekzekutoni kerkesat me radhe (Run collection).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "admin",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "admin123",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Krijo ambientin production",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/environments",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "environments"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"production\",\n  \"name\": \"Production\",\n  \"production\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statusi 201', () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Lista e ambienteve",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/environments",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "environments"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statusi 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Krijo flag-un (DRAFT)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/flags",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "flags"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"new-checkout\",\n  \"name\": \"New checkout\",\n  \"description\": \"Faqja e re e pageses\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statusi 201', () => pm.response.to.have.status(201));",
+              "pm.test('Gjendja DRAFT', () => pm.expect(pm.response.json().state).to.eql('DRAFT'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Shto variacionin on",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/flags/new-checkout/variations",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "flags",
+            "new-checkout",
+            "variations"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"on\",\n  \"value\": \"true\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statusi 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Shto variacionin off",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/flags/new-checkout/variations",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "flags",
+            "new-checkout",
+            "variations"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"off\",\n  \"value\": \"false\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statusi 200', () => pm.response.to.have.status(200));",
+              "pm.test('2 variacione', () => pm.expect(pm.response.json().variations.length).to.eql(2));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Aktivizo (ACTIVE)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/flags/new-checkout/activate",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "flags",
+            "new-checkout",
+            "activate"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statusi 200', () => pm.response.to.have.status(200));",
+              "pm.test('Gjendja ACTIVE', () => pm.expect(pm.response.json().state).to.eql('ACTIVE'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Konfigurimi per production",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/flags/new-checkout/configurations/production",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "flags",
+            "new-checkout",
+            "configurations",
+            "production"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"enabled\": true,\n  \"defaultVariationKey\": \"off\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statusi 200', () => pm.response.to.have.status(200));",
+              "pm.test('Versioni 1', () => pm.expect(pm.response.json().version).to.eql(1));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Lexo konfigurimin",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/flags/new-checkout/configurations/production",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "flags",
+            "new-checkout",
+            "configurations",
+            "production"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statusi 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Kill switch (DISABLED)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/flags/new-checkout/disable",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "flags",
+            "new-checkout",
+            "disable"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statusi 200', () => pm.response.to.have.status(200));",
+              "pm.test('Gjendja DISABLED', () => pm.expect(pm.response.json().state).to.eql('DISABLED'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Kalim i palejuar (409)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/flags/new-checkout/disable",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "flags",
+            "new-checkout",
+            "disable"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statusi 409', () => pm.response.to.have.status(409));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Flag qe nuk ekziston (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/flags/nuk-ekziston",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "flags",
+            "nuk-ekziston"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statusi 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Lista e flag-eve",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/flags",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "flags"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statusi 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Historiku (Audit & History)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base}}/flags/new-checkout/history?environment=production",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "flags",
+            "new-checkout",
+            "history"
+          ],
+          "query": [
+            {
+              "key": "environment",
+              "value": "production"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statusi 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
