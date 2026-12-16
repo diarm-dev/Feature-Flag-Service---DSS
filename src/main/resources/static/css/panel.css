@@ -1,0 +1,115 @@
+/* Pjeset e panelit: koka e faqes, kartat, gjendjet e flag-eve, regjistri REST dhe mesazhet */
+
+/* ---------- Koka e faqes ---------- */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  background: #1d2433;
+  color: #fff;
+}
+
+header h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 18px;
+}
+
+header label {
+  color: #c5cbd8;
+  font-size: 12px;
+}
+
+header input,
+header select {
+  width: 120px;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 6px;
+}
+
+/* ---------- Kartat ---------- */
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 16px 24px;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.card.full {
+  grid-column: 1 / -1;
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.card h2 button {
+  float: right;
+}
+
+.card hr {
+  margin: 16px 0;
+  border: none;
+  border-top: 1px solid var(--line);
+}
+
+#eKey  { width: 110px; }
+#eName { width: 130px; }
+
+/* ---------- Gjendjet e flag-eve ---------- */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.badge.DRAFT    { background: var(--gray); }
+.badge.ACTIVE   { background: var(--green); }
+.badge.DISABLED { background: var(--orange); }
+.badge.ARCHIVED { background: var(--dark); }
+
+/* ---------- Regjistri i thirrjeve REST ---------- */
+#log {
+  max-height: 220px;
+  overflow: auto;
+  padding: 10px;
+  border-radius: 8px;
+  background: #11151f;
+  color: #d6dbe6;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+#log div {
+  padding: 2px 0;
+}
+
+#log .ok  { color: #5fd38d; }
+#log .err { color: #ff7b7b; }
+
+/* ---------- Mesazhi i shkurter poshte ---------- */
+#toast {
+  display: none;
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  max-width: 420px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #1d2433;
+  color: #fff;
+}

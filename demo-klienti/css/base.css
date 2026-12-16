@@ -1,0 +1,45 @@
+/* Ngjyrat, rregullat e pergjithshme dhe animacioni i perbashket */
+
+:root {
+  --bg: #f3f5f9;
+  --panel: #ffffff;
+  --text: #1d2433;
+  --muted: #6b7385;
+  --line: #e3e7ef;
+  --accent: #2f6fed;
+  --hover: #eef3ff;
+}
+
+/* Aktivizohet nga flag-u "dark-mode" */
+body.dark {
+  --bg: #12151c;
+  --panel: #1c212b;
+  --text: #e6e9ef;
+  --muted: #9aa3b5;
+  --line: #2c3340;
+  --accent: #6c9bff;
+  --hover: #252c3a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  transition: background .5s, color .5s;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}

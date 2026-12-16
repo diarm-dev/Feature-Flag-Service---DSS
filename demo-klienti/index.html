@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <title>UBT Mail</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/inbox-old.css">
+  <link rel="stylesheet" href="css/inbox-new.css">
+  <link rel="stylesheet" href="css/compose.css">
+  <link rel="stylesheet" href="css/ffs-panel.css">
+</head>
+<body>
+
+  <!-- Shiriti lart -->
+  <div class="topbar">
+    <div class="logo">UBT Mail</div>
+    <input class="search" id="search" placeholder="Kerko ne email...">
+    <div class="avatar" title="diar@ubt-uni.net">D</div>
+  </div>
+
+  <!-- Menyja majtas dhe lista e email-eve (mbushen nga js/mail-view.js) -->
+  <div class="layout">
+    <div class="sidebar">
+      <button class="compose-btn" onclick="openCompose()">Shkruaj email</button>
+      <div id="folders"></div>
+    </div>
+    <div class="content">
+      <div id="banner">E re: Provimi i "Dizajni i Sistemit te Softuerit" eshte me 20 janar!</div>
+      <div id="main"></div>
+    </div>
+  </div>
+
+  <!-- Dritarja per email te ri -->
+  <div id="composeBox">
+    <div class="head">
+      Email i ri
+      <span class="close" onclick="closeCompose()">✕</span>
+    </div>
+    <input id="cTo" placeholder="Per (p.sh. rinor@ubt-uni.net)">
+    <input id="cSubject" placeholder="Tema">
+    <textarea id="cBody" placeholder="Shkruaj mesazhin..."></textarea>
+    <div class="foot">
+      <button class="send" onclick="sendMail()">Dergo</button>
+    </div>
+  </div>
+
+  <!-- Lidhja me Feature Flag Service (e fshehur, hapet per prezantim) -->
+  <button id="ffsToggle" onclick="toggleFfsPanel()">⚙ Si lidhet me Feature Flag Service?</button>
+  <div id="ffs">
+    <div class="explain">
+      UBT Mail nuk e di vete cilat funksione jane te ndezura. Cdo 2 sekonda e pyet Feature Flag Service
+      (<b id="ffsUrl"></b>) me kerkesa REST GET dhe sipas pergjigjes ndryshon pamjen.
+      Kodi i UBT Mail nuk ndryshon kurre.
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Funksioni</th>
+          <th>Kerkesat REST</th>
+          <th>Gjendja</th>
+          <th>Konfigurimi (prod)</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="ffsBody"></tbody>
+    </table>
+    <div class="dim" id="lastCall"></div>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- Renditja ka rendesi: main.js e nis aplikacionin, prandaj ngarkohet i fundit -->
+  <script src="js/config.js"></script>
+  <script src="js/helpers.js"></script>
+  <script src="js/feature-flags.js"></script>
+  <script src="js/mail-data.js"></script>
+  <script src="js/mail-view.js"></script>
+  <script src="js/mail-actions.js"></script>
+  <script src="js/compose.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

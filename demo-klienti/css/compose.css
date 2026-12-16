@@ -1,0 +1,58 @@
+/* Dritarja per te shkruar email te ri */
+
+#composeBox {
+  display: none;
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 430px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+}
+
+#composeBox .head {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+#composeBox .close {
+  cursor: pointer;
+}
+
+#composeBox input,
+#composeBox textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  outline: none;
+  background: var(--panel);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+#composeBox textarea {
+  height: 160px;
+  resize: none;
+}
+
+#composeBox .foot {
+  padding: 10px 14px;
+}
+
+#composeBox .send {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
