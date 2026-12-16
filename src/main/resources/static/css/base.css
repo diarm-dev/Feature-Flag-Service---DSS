@@ -1,0 +1,102 @@
+/* Ngjyrat dhe elementet baze: tabelat, formularet dhe butonat */
+
+:root {
+  --bg: #f4f6fa;
+  --card: #fff;
+  --text: #1d2433;
+  --muted: #6b7385;
+  --line: #e3e7ef;
+  --blue: #2f6fed;
+  --green: #1f9d55;
+  --orange: #d97706;
+  --gray: #7a8194;
+  --dark: #444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ---------- Tabelat ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+tr.clickable {
+  cursor: pointer;
+}
+
+tr.selected {
+  background: #eef3ff;
+}
+
+/* ---------- Formularet ---------- */
+form,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+input,
+select {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+/* ---------- Butonat ---------- */
+button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+button.green  { background: var(--green); }
+button.orange { background: var(--orange); }
+button.dark   { background: var(--dark); }
+
+button.small {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}

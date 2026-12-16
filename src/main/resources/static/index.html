@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <title>Feature Flag Service - Paneli i administrimit</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+
+  <header>
+    <h1>Feature Flag Service &ndash; Paneli i administrimit</h1>
+    <div>
+      <label>Perdoruesi</label><br>
+      <input id="user" value="admin">
+    </div>
+    <div>
+      <label>Fjalekalimi</label><br>
+      <input id="pass" type="password" value="admin123">
+    </div>
+    <div>
+      <label>Ambienti</label><br>
+      <select id="envSelect"></select>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. Flag-et (moduli Flag Lifecycle): js/flags.js -->
+    <section class="card full">
+      <h2>
+        Flag-et
+        <button class="small" onclick="setupDemo()">Pergatit te dhenat e demos</button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Celesi</th>
+            <th>Emri</th>
+            <th>Gjendja</th>
+            <th>Variacionet</th>
+            <th>Veprimet (State)</th>
+          </tr>
+        </thead>
+        <tbody id="flagsBody"></tbody>
+      </table>
+      <form id="createFlagForm">
+        <input id="fKey" placeholder="celesi (p.sh. new-checkout)" required>
+        <input id="fName" placeholder="emri" required>
+        <input id="fDesc" placeholder="pershkrimi">
+        <button type="submit">+ Krijo flag</button>
+      </form>
+    </section>
+
+    <!-- 2. Flag-u i zgjedhur, variacionet dhe konfigurimi: js/selected-flag.js -->
+    <section class="card">
+      <h2>Flag-u i zgjedhur: <span id="selName" class="muted">asnje</span></h2>
+
+      <div class="muted">Variacionet</div>
+      <form id="variationForm">
+        <input id="vKey" placeholder="celesi (on / off)" required>
+        <input id="vValue" placeholder="vlera (true / false)" required>
+        <button type="submit">+ Shto variacion</button>
+      </form>
+
+      <hr>
+
+      <div class="muted">Konfigurimi ne ambientin e zgjedhur</div>
+      <div class="row">
+        <label><input type="checkbox" id="cEnabled"> I ndezur</label>
+        <select id="cDefault"></select>
+        <button id="saveConfig" class="green">Ruaj konfigurimin</button>
+      </div>
+      <p class="muted" id="cInfo"></p>
+    </section>
+
+    <!-- 3. Historiku dhe rollback (moduli Audit & History): js/history.js -->
+    <section class="card">
+      <h2>Historiku dhe rollback</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Ver.</th>
+            <th>Veprimi</th>
+            <th>Kush</th>
+            <th>Vlera e re</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          <tr><td colspan="5" class="muted">Zgjidh nje flag.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. Ambientet: js/environments.js -->
+    <section class="card">
+      <h2>Ambientet</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Celesi</th>
+            <th>Emri</th>
+            <th>Production</th>
+          </tr>
+        </thead>
+        <tbody id="envBody"></tbody>
+      </table>
+      <form id="envForm">
+        <input id="eKey" placeholder="celesi (dev)" required>
+        <input id="eName" placeholder="emri" required>
+        <label><input type="checkbox" id="eProd"> production</label>
+        <button type="submit">+ Shto</button>
+      </form>
+    </section>
+
+    <!-- 5. Thirrjet REST (per prezantim): js/api.js -->
+    <section class="card">
+      <h2>Thirrjet REST <span class="muted">(cdo veprim ne panel = nje kerkese HTTP)</span></h2>
+      <div id="log"></div>
+    </section>
+
+  </main>
+
+  <div id="toast"></div>
+
+  <!-- Renditja ka rendesi: main.js e nis panelin, prandaj ngarkohet i fundit -->
+  <script src="js/helpers.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/environments.js"></script>
+  <script src="js/flags.js"></script>
+  <script src="js/selected-flag.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

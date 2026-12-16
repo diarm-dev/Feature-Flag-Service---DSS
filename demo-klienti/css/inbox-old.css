@@ -1,0 +1,46 @@
+/* Inbox-i i vjeter: shfaqet kur flag-u "new-inbox" eshte OFF */
+
+.old table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  font-family: "Times New Roman", serif;
+  font-size: 15px;
+}
+
+.old th,
+.old td {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.old tr.row {
+  cursor: pointer;
+}
+
+.old tr.row:hover {
+  background: var(--hover);
+}
+
+.old tr.unread td {
+  font-weight: bold;
+}
+
+/* ---------- Email-i i hapur ---------- */
+.old .reader {
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-family: "Times New Roman", serif;
+}
+
+.old .reader p {
+  white-space: pre-wrap;
+}
+
+.old button {
+  margin-right: 6px;
+  padding: 3px 10px;
+  font-family: "Times New Roman", serif;
+}

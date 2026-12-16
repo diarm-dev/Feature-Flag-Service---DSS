@@ -1,0 +1,131 @@
+/* Struktura e faqes: shiriti lart, menyja majtas, permbajtja dhe njoftimet */
+
+/* ---------- Shiriti lart ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  transition: background .5s;
+}
+
+.logo {
+  width: 180px;
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.search {
+  flex: 1;
+  max-width: 560px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  height: calc(100vh - 56px);
+}
+
+/* ---------- Menyja majtas ---------- */
+.sidebar {
+  padding: 14px;
+  border-right: 1px solid var(--line);
+}
+
+.compose-btn {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 11px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.folder {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.folder:hover {
+  background: var(--hover);
+}
+
+.folder.active {
+  background: var(--hover);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ---------- Permbajtja ---------- */
+.content {
+  padding: 14px 20px;
+  overflow: auto;
+}
+
+/* Shfaqet nga flag-u "promo-banner" */
+#banner {
+  display: none;
+  margin-bottom: 12px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ffb020, #ff6a3d);
+  color: #fff;
+  font-weight: 600;
+  animation: pop .4s;
+}
+
+.empty {
+  padding: 30px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Mesazhi i shkurter lart ---------- */
+#toast {
+  display: none;
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 10;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: #1d2433;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+  transform: translateX(-50%);
+}
+
+#toast.ffs-msg {
+  background: #1f9d55;
+}
