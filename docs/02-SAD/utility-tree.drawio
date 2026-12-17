@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Page-1" id="qq7h5OsKEcTDIgX-piTF">
-    <mxGraphModel dx="1288" dy="783" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+    <mxGraphModel dx="1266" dy="783" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -36,8 +36,8 @@
         </mxCell>
         <mxCell id="BkSz_r1EkZHJJLOOz490-8" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
           <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="330" y="514.33000000000004" as="sourcePoint" />
-            <mxPoint x="470" y="514.33000000000004" as="targetPoint" />
+            <mxPoint x="330" y="514.33" as="sourcePoint" />
+            <mxPoint x="470" y="514.33" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="BkSz_r1EkZHJJLOOz490-9" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;font-size: 14px;&quot;&gt;Performanca&lt;/span&gt;" vertex="1">
@@ -111,6 +111,33 @@
         </mxCell>
         <mxCell id="BkSz_r1EkZHJJLOOz490-32" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;Shtimi i nje lloji te ri rregulle (M, L)&lt;/font&gt;" vertex="1">
           <mxGeometry height="30" width="260" x="600" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="dxuH4Ms4V2kkXRrEZTD0-3" parent="1" style="shape=waypoint;sketch=0;fillStyle=solid;size=6;pointerEvents=1;points=[];fillColor=none;resizable=0;rotatable=0;perimeter=centerPerimeter;snapToPoint=1;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="420" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="dxuH4Ms4V2kkXRrEZTD0-4" edge="1" parent="1" source="dxuH4Ms4V2kkXRrEZTD0-3" style="endArrow=none;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0.456;exitY=0.648;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="715" />
+            </Array>
+            <mxPoint x="430" y="620" as="sourcePoint" />
+            <mxPoint x="600" y="715" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dxuH4Ms4V2kkXRrEZTD0-5" edge="1" parent="1" source="dxuH4Ms4V2kkXRrEZTD0-3" style="endArrow=none;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="670" />
+            </Array>
+            <mxPoint x="430" y="630" as="sourcePoint" />
+            <mxPoint x="600" y="670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dxuH4Ms4V2kkXRrEZTD0-6" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Besueshmeria e evidences (H, M)" vertex="1">
+          <mxGeometry height="20" width="190" x="600" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="dxuH4Ms4V2kkXRrEZTD0-7" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Rikuperushmeria permes rollback (H, M)" vertex="1">
+          <mxGeometry height="30" width="230" x="595" y="700" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
