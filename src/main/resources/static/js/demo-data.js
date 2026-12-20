@@ -1,10 +1,16 @@
 // Te dhenat e demos per aplikacionin UBT Mail
 //
-// Krijon ambientin "prod" dhe 3 flag-e me variacionet on/off.
+// Krijon ambientin "prod", 3 flag-e me variacionet on/off dhe 2 segmente.
 // Ne fund flag-et mbeten DISABLED, pra ne UBT Mail te gjitha funksionet jane te fikura.
 // Gjate prezantimit: Activate = ndiz funksionin e ri, Disable = kill switch.
 
 const DEMO_ENVIRONMENT = { key: "prod", name: "Production", production: true };
+
+// Segmentet per demon e targetimit (moduli Targeting & Evaluation)
+const DEMO_SEGMENTS = [
+  { key: "kosova",    name: "Perdoruesit nga Kosova", attribute: "country", operator: "IN", values: ["XK"] },
+  { key: "testuesit", name: "Testuesit",              attribute: "role",    operator: "IN", values: ["tester"] }
+];
 
 const DEMO_FLAGS = [
   { key: "dark-mode",    name: "Dark mode",     description: "Tema e erret ne UBT Mail" },
@@ -17,6 +23,10 @@ async function setupDemo() {
   for (const flag of DEMO_FLAGS) {
     await createDemoFlag(flag);
   }
+  for (const segment of DEMO_SEGMENTS) {
+    await apiIgnoringErrors("POST", "/segments", segment);
+  }
+  await loadSegments();
 
   await loadEnvironments();
   $("envSelect").value = DEMO_ENVIRONMENT.key;

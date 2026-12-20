@@ -6,6 +6,7 @@ async function loadSelectedFlag() {
 
   const flag = await api("GET", `/flags/${selectedFlag}`);
   $("cDefault").innerHTML = flag.variations.map(renderVariationOption).join("");
+  $("rVariation").innerHTML = $("cDefault").innerHTML;
 
   if (!currentEnvironment()) {
     $("cInfo").textContent = "Shto se pari nje ambient.";
@@ -14,6 +15,7 @@ async function loadSelectedFlag() {
 
   await loadConfiguration();
   await loadHistory();
+  await loadRules();
 }
 
 function renderVariationOption({ key }) {

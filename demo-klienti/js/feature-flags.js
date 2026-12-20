@@ -18,7 +18,7 @@ async function getJson(path, calls) {
 }
 
 async function fetchFlagInfo(flagKey) {
-  const info = { calls: [], state: "-", config: "-", on: false };
+  const info = { calls: [], state: "-", config: "-", reason: "-", on: false };
 
   const flag = await getJson(`/flags/${flagKey}`, info.calls);
   if (!flag) {
@@ -34,8 +34,14 @@ async function fetchFlagInfo(flagKey) {
   }
   info.config = `enabled=${config.enabled}, variacioni=${config.defaultVariationKey}`;
 
-  // I ndezur vetem nese flag-u eshte ACTIVE, i ndezur ne prod dhe variacioni eshte "on"
-  info.on = flag.state === "ACTIVE" && config.enabled && config.defaultVariationKey === "on";
+  // Vendimin per kete perdorues e jep moduli Targeting & Evaluation (rregullat, segmentet, rollout-i)
+  const query = new URLSearchParams({ flagKey, environment: ENVIRONMENT, ...CURRENT_USER });
+  const result = await getJson(`/api/evaluate?${query}`, info.calls);
+  if (!result) return info;
+  info.reason = result.reason;
+
+  // FLAG_OFF dhe ERROR kthejne default-in, por funksioni mbetet i fikur (kill switch)
+  info.on = result.variationKey === "on" && result.reason !== "FLAG_OFF" && result.reason !== "ERROR";
   return info;
 }
 
@@ -96,7 +102,7 @@ function renderFlagRow({ flag, name }, info) {
       <td class="dim">${info.calls.join("<br>")}</td>
       <td>${info.state}</td>
       <td class="dim">${info.config}</td>
-      <td class="${info.on ? "on" : "off"}">${info.on ? "ON" : "OFF"}</td>
+      <td class="${info.on ? "on" : "off"}">${info.on ? "ON" : "OFF"}<br><span class="dim">${info.reason}</span></td>
     </tr>`;
 }
 
