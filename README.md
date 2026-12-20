@@ -52,9 +52,49 @@ Aplikacioni nis ne `http://localhost:8080`; H2 console eshte ne `http://localhos
 - Kerkesat qe vetem lexojne (`GET`), p.sh. `GET /api/evaluate`, jane te hapura.
 - Kerkesat qe ndryshojne te dhena (`POST`, `PUT`, `PATCH`, `DELETE`) kerkojne rolin `ADMIN`.
 
+## API e modulit Flag Lifecycle
+
+| Metoda | Endpoint | Pershkrimi |
+|---|---|---|
+| GET | `/flags` | Lista e te gjitha flag-eve |
+| GET | `/flags/{key}` | Nje flag me variacionet |
+| POST | `/flags` | Krijon flag ne gjendjen DRAFT; vetem `ADMIN` |
+| POST | `/flags/{key}/variations` | Shton variacion; vetem `ADMIN` |
+| POST | `/flags/{key}/activate` · `/disable` · `/archive` | Ndryshon gjendjen (modeli State); 409 kur kalimi nuk lejohet |
+| GET / PUT | `/flags/{key}/configurations/{env}` | Lexon / ndryshon konfigurimin ne ambient |
+| GET / POST | `/environments` | Lista / krijimi i ambienteve |
+
+## API e modulit Targeting & Evaluation
+
+| Metoda | Endpoint | Pershkrimi |
+|---|---|---|
+| GET | `/api/evaluate?flagKey=...&environment=...&userId=...` | Kthen variacionin per perdoruesin dhe arsyen (RULE_MATCH, DEFAULT, FLAG_OFF) |
+| POST | `/flags/{key}/environments/{env}/rules` | Shton rregull targetimi; vetem `ADMIN` |
+| PUT | `/flags/{key}/environments/{env}/rollout` | Ndryshon perqindjen e rollout-it; vetem `ADMIN` |
+| POST | `/rules/{id}/activate` · `/rules/{id}/deactivate` | Aktivizon / çaktivizon rregullen |
+| POST | `/segments` | Krijon segment perdoruesish |
+
 ## API e modulit Audit & History
 
 | Metoda | Endpoint | Pershkrimi |
 |---|---|---|
 | GET | `/flags/{key}/history?environment={env}` | Historiku i flag-ut ne ambient, nga versioni me i ri te me i vjetri |
 | POST | `/flags/{key}/rollback` | Trupi `{"environment": "production", "toVersion": 2}`; vetem `ADMIN`. Kthen 200 me regjistrimin `ROLLED_BACK`, 400 per parametra te gabuar, 404 kur versioni nuk ekziston, 409 kur flag-u eshte Archived |
+
+## Demo
+
+1. Nisni aplikacionin dhe hapni panelin e administrimit: `http://localhost:8080`.
+2. Klikoni **Pergatit te dhenat e demos** (krijon ambientin `prod` dhe flag-et `new-inbox`, `dark-mode`, `promo-banner`).
+3. Hapni `demo-klienti/index.html` me Live Server (p.sh. `http://127.0.0.1:5500/demo-klienti/index.html`).
+   UBT Mail eshte nje aplikacion klient qe e pyet Feature Flag Service permes REST API çdo 2 sekonda.
+4. Ne panel klikoni **Activate** / **Disable**: funksionet ne UBT Mail ndizen dhe fiken pa ndryshuar kodin e tij.
+
+## Testimi
+
+- Testet e njesise: `mvn test`
+- Testet e API-se: importoni `postman/Feature-Flag-Service.postman_collection.json` ne Postman.
+
+## Dokumentacioni
+
+- `docs/Feature-Flag-Service-Dokumentacioni.docx` – modeli konceptual, SAD dhe DDD
+- `docs/01-modeli-konceptual`, `docs/02-SAD`, `docs/03-DDD` – diagramet (draw.io dhe PNG)
