@@ -119,6 +119,24 @@ public class RuleService {
         return segment;
     }
 
+    /** Rregullat e nje flag-u ne nje ambient, te renditura sipas prioritetit (per panelin e administrimit). */
+    @Transactional(readOnly = true)
+    public List<TargetingRule> getRules(String flagKey, String envKey) {
+        requireText(flagKey, "flagKey");
+        requireText(envKey, "envKey");
+        return ruleRepository.findByFlagKeyAndEnvironmentKeyOrderByPriority(flagKey, envKey).stream()
+                .map(ruleFactory::fromEntity)
+                .toList();
+    }
+
+    /** Te gjitha segmentet, te renditura sipas çelesit. */
+    @Transactional(readOnly = true)
+    public List<Segment> getSegments() {
+        return segmentRepository.findAllByOrderByKey().stream()
+                .map(ruleFactory::toSegment)
+                .toList();
+    }
+
     private FeatureFlag requireNotArchived(String flagKey) {
         FeatureFlag flag = flagService.getFlag(flagKey);
         if (flag.getState() != null && ARCHIVED.equalsIgnoreCase(flag.getState().getName())) {
