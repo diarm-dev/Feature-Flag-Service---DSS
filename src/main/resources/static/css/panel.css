@@ -82,6 +82,27 @@ main {
 .badge.DISABLED { background: var(--orange); }
 .badge.ARCHIVED { background: var(--dark); }
 
+/* ---------- Rregullat dhe vleresimi (Targeting & Evaluation) ---------- */
+.badge.RULE_MATCH { background: var(--green); }
+.badge.DEFAULT    { background: var(--blue); }
+.badge.FLAG_OFF   { background: var(--orange); }
+.badge.ERROR      { background: var(--dark); }
+
+#rPriority,
+#rPercentage,
+#rolloutPercentage { width: 70px; }
+
+#sKey,
+#sName,
+#evUser { width: 150px; }
+
+#evCountry,
+#evRole { width: 80px; }
+
+#evResult {
+  margin-top: 12px;
+}
+
 /* ---------- Regjistri i thirrjeve REST ---------- */
 #log {
   max-height: 220px;

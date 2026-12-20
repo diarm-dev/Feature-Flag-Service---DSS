@@ -93,7 +93,86 @@
       </table>
     </section>
 
-    <!-- 4. Ambientet: js/environments.js -->
+    <!-- 4. Rregullat dhe rollout-i (moduli Targeting & Evaluation): js/targeting.js -->
+    <section class="card full">
+      <h2>Rregullat dhe rollout-i <span class="muted">(per flag-un e zgjedhur ne ambientin e zgjedhur)</span></h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Prioriteti</th>
+            <th>Lloji</th>
+            <th>Kushti</th>
+            <th>Variacioni</th>
+            <th>Gjendja</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="rulesBody">
+          <tr><td colspan="6" class="muted">Zgjidh nje flag.</td></tr>
+        </tbody>
+      </table>
+      <form id="ruleForm">
+        <select id="rType">
+          <option value="PERCENTAGE">PERCENTAGE</option>
+          <option value="SEGMENT">SEGMENT</option>
+        </select>
+        <input id="rPriority" type="number" min="0" value="1" title="prioriteti">
+        <input id="rPercentage" type="number" min="0" max="100" value="20" title="perqindja">
+        <select id="rSegment" title="segmenti"></select>
+        <select id="rVariation" title="variacioni"></select>
+        <button type="submit">+ Shto rregull</button>
+      </form>
+      <div class="row">
+        <span class="muted">Rollout-i (rregulla PERCENTAGE)</span>
+        <input id="rolloutPercentage" type="number" min="0" max="100" value="50">
+        <button id="rolloutBtn" class="green">Ndrysho rollout-in</button>
+      </div>
+    </section>
+
+    <!-- 5. Segmentet: js/targeting.js -->
+    <section class="card">
+      <h2>Segmentet <span class="muted">(grupet e perdoruesve)</span></h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Celesi</th>
+            <th>Emri</th>
+            <th>Kushti</th>
+          </tr>
+        </thead>
+        <tbody id="segmentsBody"></tbody>
+      </table>
+      <form id="segmentForm">
+        <input id="sKey" placeholder="celesi (kosova)" required>
+        <input id="sName" placeholder="emri" required>
+        <select id="sAttribute">
+          <option value="country">country</option>
+          <option value="role">role</option>
+        </select>
+        <select id="sOperator">
+          <option value="IN">IN</option>
+          <option value="NOT_IN">NOT_IN</option>
+          <option value="EQUALS">EQUALS</option>
+          <option value="NOT_EQUALS">NOT_EQUALS</option>
+        </select>
+        <input id="sValues" placeholder="vlerat (XK,AL)" required>
+        <button type="submit">+ Krijo segment</button>
+      </form>
+    </section>
+
+    <!-- 6. Provo vleresimin: GET /api/evaluate, si nje aplikacion klient -->
+    <section class="card">
+      <h2>Provo vleresimin <span class="muted">(GET /api/evaluate)</span></h2>
+      <form id="evalForm">
+        <input id="evUser" value="diar@ubt-uni.net" placeholder="userId" required>
+        <input id="evCountry" value="XK" placeholder="country">
+        <input id="evRole" value="student" placeholder="role">
+        <button type="submit" class="green">Vlereso</button>
+      </form>
+      <div id="evResult" class="muted">Zgjidh nje flag dhe kliko Vlereso.</div>
+    </section>
+
+    <!-- 7. Ambientet: js/environments.js -->
     <section class="card">
       <h2>Ambientet</h2>
       <table>
@@ -114,7 +193,7 @@
       </form>
     </section>
 
-    <!-- 5. Thirrjet REST (per prezantim): js/api.js -->
+    <!-- 8. Thirrjet REST (per prezantim): js/api.js -->
     <section class="card">
       <h2>Thirrjet REST <span class="muted">(cdo veprim ne panel = nje kerkese HTTP)</span></h2>
       <div id="log"></div>
@@ -131,6 +210,7 @@
   <script src="js/flags.js"></script>
   <script src="js/selected-flag.js"></script>
   <script src="js/history.js"></script>
+  <script src="js/targeting.js"></script>
   <script src="js/demo-data.js"></script>
   <script src="js/main.js"></script>
 

@@ -2,6 +2,7 @@ package com.ubt.featureflags.data.evaluation;
 
 import org.springframework.data.repository.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -12,6 +13,8 @@ public interface SegmentRepository extends Repository<SegmentEntity, Long> {
     Optional<SegmentEntity> findByKey(String key);
 
     boolean existsByKey(String key);
+
+    List<SegmentEntity> findAllByOrderByKey();
 
     SegmentEntity save(SegmentEntity entity);
 }

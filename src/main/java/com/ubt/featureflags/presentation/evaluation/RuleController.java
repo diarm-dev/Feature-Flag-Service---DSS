@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -15,11 +16,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
 import java.util.Map;
 
 /**
  * Endpoint-et e administratorit per rregullat, rollout-in dhe segmentet (DDD 3.1.2).
- * Te gjitha ndryshojne te dhena, prandaj common.auth kerkon rolin ADMIN; aktori merret nga CurrentUser.
+ * Leximi (GET) eshte i hapur; ndryshimet kerkojne rolin ADMIN (common.auth) dhe aktori merret nga CurrentUser.
  * Perdor vetem RuleService (shtresa business), kurre repository direkt.
  */
 @RestController
@@ -31,6 +33,18 @@ public class RuleController {
     public RuleController(RuleService ruleService, CurrentUser currentUser) {
         this.ruleService = ruleService;
         this.currentUser = currentUser;
+    }
+
+    /** GET /flags/{key}/environments/{env}/rules -> rregullat sipas prioritetit (leximi eshte i hapur). */
+    @GetMapping("/flags/{key}/environments/{env}/rules")
+    public List<RuleResponse> getRules(@PathVariable("key") String flagKey, @PathVariable("env") String env) {
+        return ruleService.getRules(flagKey, env).stream().map(RuleResponse::from).toList();
+    }
+
+    /** GET /segments -> te gjitha segmentet. */
+    @GetMapping("/segments")
+    public List<SegmentResponse> getSegments() {
+        return ruleService.getSegments().stream().map(SegmentResponse::from).toList();
     }
 
     /** POST /flags/{key}/environments/{env}/rules -> 201 me rregullen e re. */

@@ -89,6 +89,11 @@ public class RuleFactory {
         SegmentEntity e = segmentRepository.findByKey(segmentKey)
                 .orElseThrow(() -> new InvalidRuleException(InvalidRuleException.SEGMENT_NOT_FOUND,
                         "Segment '" + segmentKey + "' was not found"));
+        return toSegment(e);
+    }
+
+    /** Kthen rreshtin e tabeles segment ne objektin Segment. */
+    public Segment toSegment(SegmentEntity e) {
         return new Segment(e.getKey(), e.getName(), e.getAttribute(), Operator.valueOf(e.getOperator()),
                 Arrays.asList(e.getValues().split(",")));
     }
